@@ -48,9 +48,9 @@
             };
             combo_game {
                 timeout-ms = <100>;
-                key-positions = <11 12 13>;
+                key-positions = <2 11 12 13>;
                 bindings = <&tog GAME>;
-                layers = <BASE>;
+                layers = <BASE GAME>;
             };
             combo_tab {
                 key-positions = <10 11>;
