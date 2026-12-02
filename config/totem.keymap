@@ -78,6 +78,15 @@
         };
     };
 
+    behaviors {
+              bspc_del: backspace_delete {
+                        compatible = "zmk,behavior-mod-morph";
+                        #binding-cells = <0>;
+                        bindings = <&kp BACKSPACE>, <&kp DELETE>;
+                        mods = <(MOD_LSFT|MOD_RSFT)>;
+              };
+    };
+
         keymap {
                 compatible = "zmk,keymap";
 // ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
@@ -101,7 +110,7 @@ label= "BASE"                              ;
                 &kp Q       &kp W       &kp E       &kp R       &kp T           &kp Y       &kp U       &kp I       &kp O       &kp P
                 &mt LGUI  A &mt LALT S  &mt LCTRL D &kp F       &kp G           &kp H       &kp J       &mt RCTRL K &mt RALT L  &mt RGUI SEMI
     &kp LSHFT   &kp Z       &kp X       &kp C       &kp V       &kp B           &kp N       &kp M       &kp COMMA   &kp DOT     &kp FSLH    &mt RSHFT APOS
-                                        &mo NAV     &kp SPACE   &kp LCTRL       &kp RET     &kp BSPC    &lt NUM DEL
+                                        &mo NAV     &kp SPACE   &kp LCTRL       &kp RET     &bspc_del   &mo NUM
                         >;
                 };
 
@@ -118,7 +127,7 @@ label= "GAME"                              ;
 // ┏━━━━━━━━━━━╋━━━━━━━━━━━╋━━━━━━━━━━━╋━━━━━━━━━━━╋━━━━━━━━━━━╋━━━━━━━━━━━┫   ┣━━━━━━━━━━━╋━━━━━━━━━━━╋━━━━━━━━━━━╋━━━━━━━━━━━╋━━━━━━━━━━━╋━━━━━━━━━━━┓
 // ┃    ESC    ┃     Z     ┃     X     ┃     C     ┃     V     ┃     B     ┃   ┃     N     ┃     M     ┃     ,     ┃     .     ┃     /     ┃   SHIFT   ┃
 // ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━╋━━━━━━━━━━━╋━━━━━━━━━━━╋━━━━━━━━━━━┫   ┣━━━━━━━━━━━╋━━━━━━━━━━━╋━━━━━━━━━━━╋━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛
-//                                     ┃   GNUM    ┃    SPC    ┃   CTRL    ┃   ┃   ENTER   ┃   BSPC    ┃  DEL/NUM  ┃
+//                                     ┃   GNUM    ┃    SPC    ┃   CTRL    ┃   ┃   ENTER   ┃   BSPC    ┃    NUM    ┃
 //                                     ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛   ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛
  bindings = <
 // ╷           ╷           ╷           ╷           ╷           ╷           ╷   ╷           ╷           ╷           ╷           ╷           ╷           ╷
@@ -126,7 +135,7 @@ label= "GAME"                              ;
                 &kp TAB     &kp Q       &kp W       &kp E       &kp R           &kp Y       &kp U       &kp I        &kp O       &kp P
                 &kp LSHFT   &kp A       &kp S       &kp D       &kp F           &kp H       &kp J       &kp K        &kp L       &kp SEMI
     &kp ESC     &kp Z       &kp X       &kp C       &kp V       &kp B           &kp N       &kp M       &kp COMMA    &kp DOT     &kp FSLH    &kp RSHFT
-                                        &mo GNUM    &kp SPACE   &kp LCTRL       &kp RET     &kp BSPC    &lt NUM DEL
+                                        &mo GNUM    &kp SPACE   &kp LCTRL       &kp RET     &bpsc_del   &mo NUM
                         >;
                 };
 
@@ -175,10 +184,10 @@ label= "NUM"                               ;
  bindings = <
 // ╷           ╷           ╷           ╷           ╷           ╷           ╷   ╷           ╷           ╷           ╷           ╷           ╷           ╷
 
-                &kp N1      &kp N2      &kp N3      &kp N4      &kp N5          &kp N6      &kp N7       &kp N8        &kp N9      &kp N0
-                &mt LGUI F1 &mt LALT F2 &mt LCTRL F3 &mt LSHFT F4 &kp F5        &kp F6      &mt RSHFT F7 &mt RCTRL F8  &mt RALT F9 &mt RGUI F10
-    &trans      &kp F11     &kp F12     &trans      &trans      &kp LBKT        &kp RBKT    &kp MINUS    &kp EQUAL     &kp FSLH    &kp BSLH   &trans
-                                        &trans      &kp SPACE   &kp LCTRL       &kp RET     &kp BSPC     &trans
+                &kp N1      &kp N2      &kp N3       &kp N4      &kp N5         &kp N6      &kp N7      &kp N8       &kp N9      &kp N0
+                &mt LGUI F1 &mt LALT F2 &mt LCTRL F3 &kp F4      &kp F5         &kp F6      &kp F7      &mt RCTRL F8 &mt RALT F9 &mt RGUI F10
+    &trans      &kp F11     &kp F12     &trans       &trans      &kp LBKT       &kp RBKT    &kp MINUS   &kp EQUAL    &kp FSLH    &kp BSLH   &trans
+                                        &trans       &kp SPACE   &kp LCTRL      &kp RET     &bpsc_del    &trans
                         >;
                 };
 
