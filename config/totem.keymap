@@ -46,6 +46,11 @@
                 bindings = <&kp ESC>;
                 layers = <BASE NUM NAV ADJ>;
             };
+            combo_grave {
+                        key-positions = <0 1>;
+                        bindings = <&kp GRAVE>;
+                        layers = <NUM>;
+            };
             combo_tab {
                 key-positions = <10 11>;
                 bindings = <&kp TAB>;
