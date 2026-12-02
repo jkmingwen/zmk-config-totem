@@ -37,14 +37,10 @@
 / {
      combos {
             compatible = "zmk,combos";
-            // Combos are limited to non-game layers: a combo key is held back
-            // until its timeout expires, which would add up to 100 ms of lag
-            // to A/S/D/Q/Tab while gaming.
             combo_esc {
-                timeout-ms = <50>;
                 key-positions = <0 1>;
                 bindings = <&kp ESC>;
-                layers = <BASE NUM NAV ADJ>;
+                layers = <BASE NAV ADJ>;
             };
             combo_grave {
                         key-positions = <0 1>;
